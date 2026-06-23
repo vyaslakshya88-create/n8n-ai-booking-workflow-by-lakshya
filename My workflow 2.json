@@ -1,0 +1,93 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "booking-webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d75d49a4-b60d-4315-8862-1283e95e8d35",
+      "name": "Webhook",
+      "webhookId": "d07e21f4-a05c-45e4-be54-1736508fb478"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer Name: {{$json.body.name}}\n\nPhone: {{$json.body.phone}}\n\nEmail: {{$json.body.email}}\n\nService: {{$json.body.service}}\n\nBooking Date: {{$json.body.date}}\n\nBooking Time: {{$json.body.time}}\n\nHandle this booking request professionally.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e6dfbdc7-d325-4a8b-9b88-1847aefd24e8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        103
+      ],
+      "id": "0fce6699-2e7f-4568-9b0f-30ff1b8111e9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "2oNU7y5CXY0ZOJAE",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9392d85d-ac40-49b0-888c-1dfca903f226",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2eaf67674166ca5797aba0b50f8ffc90ecf8f1abea36d4af78514c9a34bc6f65"
+  },
+  "nodeGroups": [],
+  "id": "xjtW4bvqLfTlT7sG",
+  "tags": []
+}
